@@ -1,5 +1,7 @@
 # ffscrapr (development version)
 
+- `ff_starter_positions.mfl_conn()` now accepts a `split` argument (defaulting to `TRUE`) and sets minimum starters to `0` for split combo positions (#399).
+
 - `sleeper_draft()` introduced to retrieve Sleeper drafts by ID - this better 
 supports mock draft retrieval also. (#395) (v1.4.8.01)
 - `ff_starters.espn_conn()` now retrieves projected scores by statSourceId which

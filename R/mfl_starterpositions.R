@@ -3,6 +3,7 @@
 #' MFL ff_starter_positions
 #'
 #' @param conn the list object created by `ff_connect()`
+#' @param split logical: if `TRUE` (default), splits combined positions (e.g. `WR+TE`, `DT+DE`) into individual rows with a minimum of `0L` for the combined slot. If `FALSE`, combined positions are returned unsplit. Note that when `split = TRUE`, individual position minimums and maximums do not reflect group constraints across combined slots such as `DT+DE` or `CB+S`.
 #' @param ... other arguments (currently unused)
 #'
 #' @describeIn ff_starter_positions MFL: returns minimum and maximum starters for each player position.
@@ -17,7 +18,9 @@
 #'
 #' @export
 
-ff_starter_positions.mfl_conn <- function(conn, ...) {
+ff_starter_positions.mfl_conn <- function(conn, split = TRUE, ...) {
+  checkmate::assert_flag(split)
+
   starter_positions <- mfl_getendpoint(conn, "league") %>%
     purrr::pluck("content", "league", "starters") %>%
     list() %>%
@@ -46,18 +49,29 @@ ff_starter_positions.mfl_conn <- function(conn, ...) {
         as.integer(.data[["offense_starters"]]),
         as.integer(.data$total_starters) - .data$defense_starters - .data$kdst_starters
       )
-    ) %>%
-    tidyr::separate_rows("pos",sep = "\\+") %>%
-    dplyr::group_by(.data$pos,
-                    .data$offense_starters,
-                    .data$defense_starters,
-                    .data$kdst_starters,
-                    .data$total_starters) %>%
-    dplyr::summarise(
-      min = min(.data$min, na.rm = TRUE),
-      max = sum(.data$max, na.rm = TRUE)
-    ) %>%
-    dplyr::ungroup() %>%
+    )
+
+  if (split) {
+    starter_positions <- starter_positions %>%
+      dplyr::mutate(
+        min = dplyr::if_else(stringr::str_detect(.data$pos, "\\+"), 0L, .data$min)
+      ) %>%
+      tidyr::separate_rows("pos", sep = "\\+") %>%
+      dplyr::group_by(
+        .data$pos,
+        .data$offense_starters,
+        .data$defense_starters,
+        .data$kdst_starters,
+        .data$total_starters
+      ) %>%
+      dplyr::summarise(
+        min = sum(.data$min, na.rm = TRUE),
+        max = sum(.data$max, na.rm = TRUE),
+        .groups = "drop"
+      )
+  }
+
+  starter_positions <- starter_positions %>%
     dplyr::select(
       "pos",
       "min",

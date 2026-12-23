@@ -17,7 +17,7 @@ ff_starter_positions(conn, ...)
 
 \method{ff_starter_positions}{flea_conn}(conn, ...)
 
-\method{ff_starter_positions}{mfl_conn}(conn, ...)
+\method{ff_starter_positions}{mfl_conn}(conn, split = TRUE, ...)
 
 \method{ff_starter_positions}{sleeper_conn}(conn, ...)
 
@@ -27,6 +27,8 @@ ff_starter_positions(conn, ...)
 \item{conn}{the list object created by \code{ff_connect()}}
 
 \item{...}{other arguments (currently unused)}
+
+\item{split}{logical: if \code{TRUE} (default), splits combined positions (e.g. \code{WR+TE}, \code{DT+DE}) into individual rows with a minimum of \code{0L} for the combined slot. If \code{FALSE}, combined positions are returned unsplit. Note that when \code{split = TRUE}, individual position minimums and maximums do not reflect group constraints across combined slots such as \code{DT+DE} or \code{CB+S}.}
 }
 \value{
 A tidy dataframe of positional lineup rules, one row per position with minimum and maximum starters as well as total starter calculations.
