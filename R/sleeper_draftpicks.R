@@ -87,6 +87,10 @@ ff_draftpicks.sleeper_conn <- function(conn, ...) {
     sleeper_getendpoint() %>%
     purrr::pluck("content") %>%
     dplyr::bind_rows() %>%
+    # keep the columns when no picks have been traded
+    dplyr::bind_rows(
+      tibble::tibble(season = character(), round = integer(), roster_id = integer(), owner_id = integer())
+    ) %>%
     dplyr::select(dplyr::any_of(c(
       "season",
       "round",
