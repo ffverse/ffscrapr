@@ -78,13 +78,13 @@
   }
 
   if (platform == "fleaflicker") {
-    assign("get.sleeper", fn_get, envir = .ffscrapr_env)
-    assign("post.sleeper", fn_post, envir = .ffscrapr_env)
+    assign("get.flea", fn_get, envir = .ffscrapr_env)
+    assign("post.flea", fn_post, envir = .ffscrapr_env)
   }
 
   if (platform == "espn") {
-    assign("get.sleeper", fn_get, envir = .ffscrapr_env)
-    assign("post.sleeper", fn_post, envir = .ffscrapr_env)
+    assign("get.espn", fn_get, envir = .ffscrapr_env)
+    assign("post.espn", fn_post, envir = .ffscrapr_env)
   }
 
   invisible(list(get = fn_get, post = fn_post))
