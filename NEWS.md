@@ -32,6 +32,9 @@ more standardized column types (v1.4.8.17)
 - `sleeper_userleagues()` output has a new column roster_id which is the same ID as franchise_id in `sleeper_rosters()` (1.4.8.19) (#436)
 - `ff_playerscores()` for espn fixes position assignments (#440) (1.4.8.20)
 - `ff_starter_positions.mfl_conn()` now accepts a `split` argument (defaulting to `TRUE`) and sets minimum starters to `0` for split combo positions (#399) (v1.4.8.21)
+- `ff_userleagues()` for Sleeper returns zero rows for a user without leagues (#429)
+and no longer errors for leagues where the user has no team (`roster_id` is `NA`)
+or is a co-owner (#450) (v1.4.8.22)
 - The `rate_limit` arguments of `sleeper_connect()`, `fleaflicker_connect()` and
 `espn_connect()` now set the limit of their own platform only (v1.4.8.22)
 - `ff_draftpicks()` for Sleeper no longer errors when a league has no traded
