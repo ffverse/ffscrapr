@@ -31,7 +31,19 @@ ff_userleagues.sleeper_conn <- function(conn = NULL, user_name = NULL, season = 
   if (is.null(season)) season <- .fn_choose_season()
 
   df_leagues <- sleeper_getendpoint(glue::glue("user/{user_id}/leagues/nfl/{season}")) %>%
-    purrr::pluck("content") %>%
+    purrr::pluck("content")
+
+  if (length(df_leagues) == 0) {
+    return(tibble::tibble(
+      league_name = character(),
+      league_id = character(),
+      franchise_name = character(),
+      franchise_id = character(),
+      roster_id = integer()
+    ))
+  }
+
+  df_leagues <- df_leagues %>%
     purrr::map_dfr(`[`, c("name", "league_id")) %>%
     dplyr::rename(league_name = "name") %>%
     dplyr::mutate(
@@ -84,9 +96,16 @@ sleeper_userleagues <- function(user_name, season = NULL) {
   df_teams <- sleeper_getendpoint(glue::glue("league/{league_id}/rosters")) %>%
     purrr::pluck("content") %>%
     tibble::tibble() %>%
-    tidyr::hoist(1, "owner_id", "roster_id") %>%
-    dplyr::filter(.data$owner_id == user_id) %>%
+    tidyr::hoist(1, "owner_id", "co_owners", "roster_id") %>%
+    dplyr::filter(
+      .data$owner_id == user_id | purrr::map_lgl(.data$co_owners, ~ user_id %in% .x)
+    ) %>%
     dplyr::pull("roster_id")
+
+  # league members without a team
+  if (length(df_teams) == 0) {
+    return(NA_integer_)
+  }
 
   return(df_teams)
 }
