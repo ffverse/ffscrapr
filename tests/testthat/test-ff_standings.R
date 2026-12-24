@@ -7,6 +7,8 @@ test_that("ff_standings returns a tibble for each platform currently programmed"
 
   jml_conn <- ff_connect("sleeper", "522458773317046272", season = 2020)
   jml_standings <- ff_standings(jml_conn)
+  # fpts = 887, fpts_decimal = 2, equal to the sum of the matchup scores
+  expect_equal(jml_standings$points_for[jml_standings$franchise_id == 2], 887.02)
 
   dlp <- sleeper_connect(2020, "521379020332068864")
   dlp_standings <- ff_standings(dlp)

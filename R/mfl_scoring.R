@@ -34,7 +34,7 @@ ff_scoring.mfl_conn <- function(conn) {
   # so that it can be unnested nicely
   # see ffscrapr#344 for history
   parse_rule <- function(rule){
-    vec_depth <- purrr::vec_depth(rule)
+    vec_depth <- purrr::pluck_depth(rule)
     if(vec_depth == 3) rule <- tibble::as_tibble(rule)
     if(vec_depth == 4) rule <- dplyr::bind_rows(rule)
     rule %>%
