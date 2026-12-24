@@ -1,7 +1,5 @@
 # ffscrapr (development version)
 
-- `ff_starter_positions.mfl_conn()` now accepts a `split` argument (defaulting to `TRUE`) and sets minimum starters to `0` for split combo positions (#399).
-
 - `sleeper_draft()` introduced to retrieve Sleeper drafts by ID - this better 
 supports mock draft retrieval also. (#395) (v1.4.8.01)
 - `ff_starters.espn_conn()` now retrieves projected scores by statSourceId which
@@ -33,6 +31,7 @@ row per player-team-season (v1.4.8.13) (thanks @john-b-edwards!)
 more standardized column types (v1.4.8.17)
 - `sleeper_userleagues()` output has a new column roster_id which is the same ID as franchise_id in `sleeper_rosters()` (1.4.8.19) (#436)
 - `ff_playerscores()` for espn fixes position assignments (#440) (1.4.8.20)
+- `ff_starter_positions.mfl_conn()` now accepts a `split` argument (defaulting to `TRUE`) and sets minimum starters to `0` for split combo positions (#399) (v1.4.8.21)
 
 # ffscrapr 1.4.8
 
