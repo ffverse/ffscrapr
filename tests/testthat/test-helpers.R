@@ -10,3 +10,25 @@ test_that(".fn_set_ratelimit creates a 'GET' function", {
   expect_is(.fn_set_ratelimit(TRUE, "MFL", 1, 1)$get("http://httpbin.org"), "response")
   expect_is(.fn_set_ratelimit(FALSE, "MFL")$get("http://httpbin.org"), "response")
 })
+
+test_that("connect functions set the rate limit of their own platform only", {
+  keys <- c("get.mfl", "get.sleeper", "get.flea", "get.espn")
+  original <- mget(keys, envir = .ffscrapr_env)
+  withr::defer(list2env(original, envir = .ffscrapr_env))
+  changed <- function() {
+    out <- keys[!mapply(identical, mget(keys, envir = .ffscrapr_env), original)]
+    list2env(original, envir = .ffscrapr_env)
+    out
+  }
+
+  sleeper_connect(2020, "1", rate_limit_number = 5, rate_limit_seconds = 10)
+  expect_equal(changed(), "get.sleeper")
+  fleaflicker_connect(2020, 1, rate_limit_number = 5, rate_limit_seconds = 10)
+  expect_equal(changed(), "get.flea")
+  espn_connect(2020, 1, rate_limit_number = 5, rate_limit_seconds = 10)
+  expect_equal(changed(), "get.espn")
+
+  assign("get.sleeper", function(...) stop("Sleeper limit"), envir = .ffscrapr_env)
+  assign("get.flea", function(...) stop("Fleaflicker limit"), envir = .ffscrapr_env)
+  expect_error(fleaflicker_getendpoint("FetchLeagueRules"), "Fleaflicker limit")
+})

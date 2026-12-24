@@ -28,7 +28,7 @@ fleaflicker_getendpoint <- function(endpoint, ...) {
 
   ## GET FFSCRAPR ENV
 
-  fn_get <- get("get.sleeper", envir = .ffscrapr_env, inherits = TRUE)
+  fn_get <- get("get.flea", envir = .ffscrapr_env, inherits = TRUE)
 
   user_agent <- get("user_agent", envir = .ffscrapr_env, inherits = TRUE)
 
