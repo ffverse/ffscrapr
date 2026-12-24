@@ -41,9 +41,9 @@ ff_standings.sleeper_conn <- function(conn, ...) {
     dplyr::mutate(
       franchise_id = seq_along(.data$h2h_wins),
       h2h_winpct = .data$h2h_wins / (.data$h2h_wins + .data$h2h_losses + .data$h2h_ties),
-      points_for = as.numeric(paste0(.data$points_for, ".", .data$pf_dec)),
-      points_against = as.numeric(paste0(.data$points_against, ".", .data$pa_dec)),
-      potential_points = as.numeric(paste0(.data$potential_points, ".", .data$pp_dec))
+      points_for = .data$points_for + .data$pf_dec / 100,
+      points_against = .data$points_against + .data$pa_dec / 100,
+      potential_points = .data$potential_points + .data$pp_dec / 100
     ) %>%
     dplyr::select(
       "franchise_id",
