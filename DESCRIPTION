@@ -37,7 +37,7 @@ Imports:
     magrittr (>= 1.5.0),
     nflreadr (>= 1.2.0),
     memoise (>= 2.0.0),
-    purrr (>= 0.3.0),
+    purrr (>= 1.0.0),
     rappdirs (>= 0.3.0),
     ratelimitr (>= 0.4.0),
     rlang (>= 0.4.0),

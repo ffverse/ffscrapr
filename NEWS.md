@@ -34,6 +34,8 @@ more standardized column types (v1.4.8.17)
 - `ff_starter_positions.mfl_conn()` now accepts a `split` argument (defaulting to `TRUE`) and sets minimum starters to `0` for split combo positions (#399) (v1.4.8.21)
 - `ff_standings()` for Sleeper reads decimal point totals as hundredths, so 887
 and 2 is now 887.02 instead of 887.2 (v1.4.8.22)
+- `ff_scoring()` for MFL works with purrr 1.3.0, in which `purrr::vec_depth()` is
+defunct (v1.4.8.22)
 
 # ffscrapr 1.4.8
 
