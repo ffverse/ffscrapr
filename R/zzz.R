@@ -109,11 +109,11 @@
     httr::user_agent()
 
   # get <-  ratelimitr::limit_rate(.retry_get, ratelimitr::rate(60, 60))
-  get.mfl <- ratelimitr::limit_rate(.retry_get, ratelimitr::rate(2, 3))
+  get.mfl <- ratelimitr::limit_rate(.retry_get, ratelimitr::rate(5, 10))
   get.sleeper <- ratelimitr::limit_rate(.retry_get, ratelimitr::rate(30, 2))
   get.flea <- ratelimitr::limit_rate(.retry_get, ratelimitr::rate(30, 2))
   get.espn <- ratelimitr::limit_rate(.retry_get, ratelimitr::rate(30, 2))
-  post <- ratelimitr::limit_rate(.retry_post, ratelimitr::rate(60, 60))
+  post <- ratelimitr::limit_rate(.retry_post, ratelimitr::rate(5, 10))
 
 
   assign("user_agent", user_agent, envir = .ffscrapr_env)
