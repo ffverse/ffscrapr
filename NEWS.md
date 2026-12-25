@@ -43,6 +43,8 @@ picks (v1.4.8.22)
 and 2 is now 887.02 instead of 887.2 (v1.4.8.22)
 - `ff_scoring()` for MFL works with purrr 1.3.0, in which `purrr::vec_depth()` is
 defunct (v1.4.8.22)
+- The default rate limit for MFL is now 5 calls per 10 seconds, for data requests
+and for the login request (#426) (v1.4.8.22)
 
 # ffscrapr 1.4.8
 

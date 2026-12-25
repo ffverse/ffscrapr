@@ -32,3 +32,15 @@ test_that("connect functions set the rate limit of their own platform only", {
   assign("get.flea", function(...) stop("Fleaflicker limit"), envir = .ffscrapr_env)
   expect_error(fleaflicker_getendpoint("FetchLeagueRules"), "Fleaflicker limit")
 })
+
+test_that("MFL default rate limit is 5 calls per 10 seconds", {
+  original <- as.list(.ffscrapr_env)
+  withr::defer(list2env(original, envir = .ffscrapr_env))
+  withr::local_options(ffscrapr.cache = "off")
+  ffscrapr:::.onLoad()
+
+  for (key in c("get.mfl", "post")) {
+    limits <- ratelimitr::get_rates(get(key, envir = .ffscrapr_env))
+    expect_equal(unname(unclass(limits[[1]])), c(5, 10))
+  }
+})

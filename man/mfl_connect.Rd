@@ -32,7 +32,7 @@ mfl_connect(
 
 \item{rate_limit}{TRUE by default, pass FALSE to turn off rate limiting}
 
-\item{rate_limit_number}{number of calls per \code{rate_limit_seconds}, suggested is 60 calls per 60 seconds}
+\item{rate_limit_number}{number of calls per \code{rate_limit_seconds}, default is 5 calls per 10 seconds}
 
 \item{rate_limit_seconds}{number of seconds as denominator for rate_limit}
 
