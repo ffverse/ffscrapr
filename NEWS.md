@@ -41,6 +41,8 @@ or is a co-owner (#450) (v1.4.8.22)
 picks (v1.4.8.22)
 - `ff_standings()` for Sleeper reads decimal point totals as hundredths, so 887
 and 2 is now 887.02 instead of 887.2 (v1.4.8.22)
+- `ff_scoring()` for ESPN keeps the other rules of a position that has a points
+override, and reads overrides for several positions (v1.4.8.22)
 - `ff_scoring()` for MFL works with purrr 1.3.0, in which `purrr::vec_depth()` is
 defunct (v1.4.8.22)
 
