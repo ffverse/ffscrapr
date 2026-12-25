@@ -115,3 +115,28 @@ test_that("ff_starter_positions handles MFL combo positions (#399)", {
 
   expect_error(ff_starter_positions(conn, split = "invalid"))
 })
+
+test_that("ff_starter_positions for Fleaflicker handles D/ST and DB slots", {
+  testthat::local_mocked_bindings(fleaflicker_getendpoint = function(...) {
+    slot <- function(label, start, eligibility = label) {
+      list(label = label, group = "START", eligibility = as.list(eligibility), start = start)
+    }
+    slots <- list(
+      slot("RB", 2L),
+      slot("RB/WR", 1L, c("RB", "WR")),
+      slot("D/ST", 1L),
+      slot("S", 1L),
+      slot("DB", 2L, c("CB", "S"))
+    )
+    list(content = list(rosterPositions = slots))
+  })
+
+  positions <- ff_starter_positions(structure(list(league_id = 1), class = "flea_conn"))
+
+  expect_equal(positions$pos, c("CB", "D/ST", "RB", "S", "WR"))
+  expect_equal(positions$min, c(0, 1, 2, 1, 0))
+  expect_equal(positions$max, c(2, 1, 3, 3, 1))
+  expect_equal(unique(positions$offense_starters), 3)
+  expect_equal(unique(positions$defense_starters), 3)
+  expect_equal(unique(positions$kdst_starters), 1)
+})

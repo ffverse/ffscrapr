@@ -39,6 +39,9 @@ or is a co-owner (#450) (v1.4.8.22)
 `espn_connect()` now set the limit of their own platform only (v1.4.8.22)
 - `ff_draftpicks()` for Sleeper no longer errors when a league has no traded
 picks (v1.4.8.22)
+- `ff_starter_positions()` for Fleaflicker reports the minimum of a D/ST slot, does
+not count D/ST in `defense_starters`, and treats DB as a flex slot for CB and S
+(v1.4.8.22)
 - `ff_standings()` for Sleeper reads decimal point totals as hundredths, so 887
 and 2 is now 887.02 instead of 887.2 (v1.4.8.22)
 - `ff_scoring()` for MFL works with purrr 1.3.0, in which `purrr::vec_depth()` is

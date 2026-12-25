@@ -30,13 +30,14 @@ ff_starter_positions.flea_conn <- function(conn, ...) {
     dplyr::mutate(
       total_starters = sum(min),
       offense_starters = sum(stringr::str_detect(.data$label, "QB|RB|WR|TE") * .data$min),
-      defense_starters = sum(stringr::str_detect(.data$label, "EDR|IL|LB|DB|S|CB") * .data$min),
-      kdst_starters = sum(stringr::str_detect(.data$label, "K|P|D/ST") * .data$min)
+      defense_starters = sum(stringr::str_detect(.data$label, "EDR|IL|LB|DB|^S$|CB") * .data$min),
+      kdst_starters = sum(stringr::str_detect(.data$label, "K|P|D/ST") * .data$min),
+      flex = lengths(.data$eligibility) > 1
     ) %>%
     tidyr::unnest_longer("eligibility") %>%
     dplyr::group_by(.data$eligibility, .data$total_starters, .data$offense_starters, .data$defense_starters, .data$kdst_starters) %>%
     dplyr::summarise(
-      pos_min = sum(stringr::str_detect(.data$label, "/", negate = TRUE) * .data$min, na.rm = TRUE),
+      pos_min = sum(.data$min[!.data$flex], na.rm = TRUE),
       pos_max = sum(.data$min, na.rm = TRUE)
     ) %>%
     dplyr::ungroup() %>%
