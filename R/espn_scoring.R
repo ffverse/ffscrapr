@@ -27,10 +27,10 @@ ff_scoring.espn_conn <- function(conn) {
     scoring_rules %>%
     dplyr::mutate(
       override_pos = purrr::map(.data$pointsOverrides, names),
-      pos = .espn_pos_map()[as.character(.data$override_pos)] %>% unname(),
-      points = purrr::map_dbl(.data$pointsOverrides, purrr::pluck, 1, .default = NA_real_)
+      points = purrr::map(.data$pointsOverrides, as.numeric)
     ) %>%
-    tidyr::unnest("override_pos") %>%
+    tidyr::unnest(c("override_pos", "points")) %>%
+    dplyr::mutate(pos = .espn_pos_map()[as.character(.data$override_pos)] %>% unname()) %>%
     dplyr::filter(!is.na(.data$points)) %>%
     dplyr::select(
       "pos",
@@ -48,7 +48,7 @@ ff_scoring.espn_conn <- function(conn) {
       "stat_id" = "statId",
       "stat_name" = "stat"
     ) %>%
-    dplyr::anti_join(overrides, by = "pos", "stat_id") %>%
+    dplyr::anti_join(overrides, by = c("pos", "stat_id")) %>%
     dplyr::bind_rows(overrides)
 
   return(main_stats)

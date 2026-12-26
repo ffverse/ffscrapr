@@ -33,3 +33,25 @@ test_that("ff_scoring for templates return tibbles", {
   expect_tibble(zero_ppr)
   expect_tibble(sfb11)
 })
+
+test_that("ff_scoring for ESPN returns every rule for every position with its override", {
+  testthat::local_mocked_bindings(espn_getendpoint = function(conn, ...) {
+    items <- list(
+      list(statId = 24L, points = 0.1),
+      list(statId = 42L, points = 0, pointsOverrides = list(`1` = 0.1, `3` = 0.2)),
+      list(statId = 53L, points = 0.5, pointsOverrides = list(`4` = 1))
+    )
+    list(content = list(settings = list(scoringSettings = list(scoringItems = items))))
+  })
+
+  scoring <- ff_scoring(structure(list(), class = "espn_conn"))
+  points <- function(pos) {
+    rules <- scoring[scoring$pos == pos, ]
+    rules$points[order(rules$stat_id)]
+  }
+
+  expect_equal(nrow(scoring), 3 * 13)
+  expect_equal(points("QB"), c(0.1, 0.1, 0.5))
+  expect_equal(points("WR"), c(0.1, 0.2, 0.5))
+  expect_equal(points("TE"), c(0.1, 0, 1))
+})
