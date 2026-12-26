@@ -97,7 +97,8 @@ ff_transactions.espn_conn <- function(conn, limit = 1000, ...) {
         trade_partner = "franchise_id",
         franchise_id = "trade_partner",
         "player_id",
-        "timestamp"
+        "timestamp",
+        "type"
       ) %>%
       dplyr::mutate(type_desc = "traded_for")
 

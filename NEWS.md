@@ -35,6 +35,8 @@ more standardized column types (v1.4.8.17)
 - `ff_userleagues()` for Sleeper returns zero rows for a user without leagues (#429)
 and no longer errors for leagues where the user has no team (`roster_id` is `NA`)
 or is a co-owner (#450) (v1.4.8.22)
+- `ff_transactions()` for ESPN sets `type` to `TRADE` for the team that receives a
+traded player, which was `NA` (v1.4.8.22)
 - The `rate_limit` arguments of `sleeper_connect()`, `fleaflicker_connect()` and
 `espn_connect()` now set the limit of their own platform only (v1.4.8.22)
 - `ff_draftpicks()` for Sleeper no longer errors when a league has no traded

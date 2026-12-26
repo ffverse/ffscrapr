@@ -45,3 +45,24 @@ test_that("ff_transactions returns a tibble of transactions", {
 
   expect_tibble(dlp_transactions)
 })
+
+test_that("ff_transactions for ESPN sets the type of both sides of a trade", {
+  testthat::local_mocked_bindings(
+    espn_getendpoint_raw = function(...) {
+      trade <- list(from = 1L, to = 2L, messageTypeId = 244L, targetId = 100L)
+      list(content = list(topics = list(list(date = 1600000000000, messages = list(trade)))))
+    },
+    espn_players = function(...) {
+      data.frame(player_id = 100L, player_name = "Player", pos = "QB", team = "ATL")
+    },
+    ff_franchises = function(...) {
+      data.frame(franchise_id = 1:2, franchise_name = c("A", "B"))
+    }
+  )
+
+  transactions <- ff_transactions(structure(list(season = 2020, league_id = 1), class = "espn_conn"))
+  transactions <- transactions[order(transactions$franchise_id), ]
+
+  expect_equal(transactions$type_desc, c("traded_away", "traded_for"))
+  expect_equal(transactions$type, c("TRADE", "TRADE"))
+})
