@@ -1,3 +1,44 @@
+test_that("ff_transactions for Fleaflicker returns both sides of every trade", {
+  player <- function(id) list(proPlayer = list(id = id, nameFull = "Player", position = "QB"))
+  side <- function(id, ...) list(team = list(id = id, name = "Team", logoUrl = "url"), ...)
+  trade <- function(id, ...) {
+    list(
+      id = id, teams = list(...), description = "Trade",
+      status = "TRADE_STATUS_EXECUTED", approvedOn = "1600000000000"
+    )
+  }
+  trades <- list(
+    trade(
+      1L,
+      side(1L, playersObtained = list(player(10L))),
+      side(2L, playersObtained = list(player(20L)), playersReleased = list(player(30L)))
+    ),
+    # the API gives no original owner for a pick of a past draft
+    trade(
+      2L,
+      side(1L, picksObtained = list(list(season = 2019L, slot = list(round = 4L)))),
+      side(2L, playersObtained = list(player(40L)))
+    ),
+    trade(3L, side(1L), side(2L, playersObtained = list(player(50L))))
+  )
+  testthat::local_mocked_bindings(
+    fleaflicker_getendpoint = function(...) list(content = list(trades = trades))
+  )
+
+  result <- .flea_transactions_trade(structure(list(league_id = 1), class = "flea_conn"))
+
+  expect_setequal(
+    paste(result$trade_id, result$franchise_id, result$type_desc, result$player_id),
+    c(
+      "1 1 traded_for 10", "1 2 traded_away 10",
+      "1 1 traded_away 20", "1 2 traded_for 20",
+      "1 2 dropped 30",
+      "2 1 traded_away 40", "2 2 traded_for 40",
+      "3 1 traded_away 50", "3 2 traded_for 50"
+    )
+  )
+})
+
 test_that("ff_transactions returns a tibble of transactions", {
   local_mock_api()
 

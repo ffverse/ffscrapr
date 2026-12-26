@@ -37,6 +37,9 @@ and no longer errors for leagues where the user has no team (`roster_id` is `NA`
 or is a co-owner (#450) (v1.4.8.22)
 - The `rate_limit` arguments of `sleeper_connect()`, `fleaflicker_connect()` and
 `espn_connect()` now set the limit of their own platform only (v1.4.8.22)
+- `ff_transactions()` for Fleaflicker keeps trades in which one team received
+nothing, and no longer lists released players as traded away by the other team
+(v1.4.8.22)
 - `ff_draftpicks()` for Sleeper no longer errors when a league has no traded
 picks (v1.4.8.22)
 - `ff_standings()` for Sleeper reads decimal point totals as hundredths, so 887

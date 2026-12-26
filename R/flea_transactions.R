@@ -376,7 +376,12 @@ ff_transactions.flea_conn <- function(conn, franchise_id = NULL, ...) {
 
   if (nrow(trade_cuts) == 0) trade_cuts <- tibble::tibble()
 
-  df_trades <- dplyr::bind_rows(player_trades, pick_trades, trade_cuts) %>%
+  # a team that received nothing still needs a row to be matched to its partner
+  teams <- trades %>%
+    dplyr::mutate(type = "trade", player_id = NA_character_) %>%
+    dplyr::select("timestamp", "type", "trade_id", "franchise_id", "franchise_name", "player_id")
+
+  df_trades <- dplyr::bind_rows(teams, player_trades, pick_trades, trade_cuts) %>%
     dplyr::group_by(
       .data$timestamp,
       .data$type,
@@ -391,6 +396,7 @@ ff_transactions.flea_conn <- function(conn, franchise_id = NULL, ...) {
   crossing <- df_trades %>%
     dplyr::left_join(
       df_trades %>%
+        dplyr::filter(.data$type == "trade") %>%
         dplyr::select(
           "trade_id",
           "trade_partner_id" = "franchise_id",
@@ -405,6 +411,7 @@ ff_transactions.flea_conn <- function(conn, franchise_id = NULL, ...) {
       names_to = "type_desc",
       values_to = "player") %>%
     tidyr::unnest("player") %>%
+    dplyr::filter(!is.na(.data$player_id)) %>%
     dplyr::distinct(
       .data$trade_id,
       .data$franchise_id,
